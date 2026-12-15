@@ -36,4 +36,6 @@ data class AaConfig(
     val protocolMinor: Int = Messages.MINOR_DEFAULT,
     /** Tell Android Auto the driver sits on the right: it then draws its side bar of apps on the right too. */
     val railRight: Boolean = false,
+    /** Pixels of the 800×480 frame Android Auto keeps its controls away from, on every side; the map still fills the frame. 0: not sent. */
+    val uiInset: Int = 0,
 )

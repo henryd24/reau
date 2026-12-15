@@ -97,6 +97,8 @@
     <string name="applies_next_time">Con la proyección encendida, los ajustes marcados como EN VIVO se aplican de inmediato (idioma, tema, usar la ubicación, contestar llamadas, estado del teléfono, carátula del álbum, ruta real en el tablero, el registro de diagnóstico, el registro detallado y borrar automáticamente los más antiguos), el interruptor del clima en la pantalla del Clima y, en la pantalla de Android Auto, también el ajuste, el recorte, la posición y el texto de FPS y bitrate. La densidad y los márgenes también, pero reinician Android Auto (la imagen se congela unos segundos). En la pantalla del servidor de red, los interruptores y la elección del sonido también se aplican de inmediato (cambiar entre Teléfono y los demás reinicia Android Auto por un momento). Todos los demás ajustes se aplican la próxima vez que enciendas.</string>
     <string name="label_margin_w">Margen de ancho</string>
     <string name="label_margin_h">Margen de alto</string>
+    <string name="label_ui_inset">Distancia al borde</string>
+    <string name="ui_inset_info">Con el Android Auto nuevo (18.3 o posterior) el mapa llena toda la imagen mientras su barra de apps y sus botones se mantienen a esta cantidad de píxeles de cada borde, para que el vidrio redondo del tablero no los corte. 0 deja Android Auto como está. Las versiones anteriores lo ignoran. Reinicia Android Auto: la imagen se congela unos segundos.</string>
     <string name="section_fit">Ajuste al domo</string>
     <string name="fit_fill_dome">Llenar el domo</string>
     <string name="fit_crop">Recorte centrado</string>

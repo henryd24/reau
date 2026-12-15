@@ -12,6 +12,7 @@ Português (pt-BR): [CHANGELOG.pt-br.md](CHANGELOG.pt-br.md)
 ## [Unreleased]
 
 ### Added
+- **Distance from the edge** (Android Auto screen, with the margins): with Android Auto 18.3 or later, the app bar and the map buttons stay that many pixels away from every edge while the map still fills the picture, so the dash's round glass does not cut them. 0 (the default) changes nothing; it restarts Android Auto.
 - **Spanish**, as a third language of the app, in the settings' language selector (Automatic, Portuguese, English, Spanish). The terms of use and the project's website stay in Portuguese and English.
 - **Quick start**: a launcher shortcut and a Quick Settings tile ("Turn REau on") that open REau and switch the projection on at once.
 - **The four arrows on the joystick**: up, down, left and right move Android Auto's focus in two dimensions. A button on the Joystick page, "Use the four arrows", sets them in both of the dash's modes (the apps menu is then a double tap on back).

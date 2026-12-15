@@ -13,6 +13,7 @@ aparecem).
 ## [Não publicado]
 
 ### Adicionado
+- **Distância da borda** (tela do Android Auto, junto das margens): com o Android Auto 18.3 ou posterior, a barra de apps e os botões do mapa ficam a essa quantidade de pixels de cada borda enquanto o mapa continua preenchendo a imagem, para que o vidro redondo do painel não os corte. 0 (o padrão) não muda nada; reinicia o Android Auto.
 - **Espanhol**, como terceiro idioma do app, no seletor de idioma dos Ajustes (Automático, Português, Inglês, Espanhol). Os termos de uso e o site do projeto continuam em português e inglês.
 - **Início rápido**: um atalho do ícone do app e um bloco das Configurações rápidas ("Ligar o REau") que abrem o REau e ligam a projeção na hora.
 - **As quatro setas no joystick**: cima, baixo, esquerda e direita movem o foco do Android Auto em duas dimensões. Um botão na página do Joystick, "Usar as quatro setas", as aplica nos dois modos do painel (o menu de apps passa a ser um toque duplo em voltar).

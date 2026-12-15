@@ -54,14 +54,12 @@ object LiveTuning {
         margins = com.reau.app.video.AaMargins(settings.marginW, settings.marginH),
         audio = settings.audioSinks,
         railRight = settings.railRight,
+        uiInset = settings.uiInset,
     )
 
     fun steps(before: REauSettings, after: REauSettings): Set<Step> = buildSet {
         // What Android Auto was told when its session began: the density, the margins and whether REau takes its sound.
-        val session = before.density != after.density ||
-            before.marginW != after.marginW || before.marginH != after.marginH ||
-            before.audioSinks != after.audioSinks || before.railRight != after.railRight
-        if (session) add(Step.NEW_ANDROID_AUTO_SESSION) else if (before.refitNeeded(after)) add(Step.REFIT)
+        if (sessionChanged(before, after)) add(Step.NEW_ANDROID_AUTO_SESSION) else if (before.refitNeeded(after)) add(Step.REFIT)
         if (before.stream != after.stream) add(Step.NEW_STREAM)
         if (before.mapTheme != after.mapTheme || before.useLocation != after.useLocation) add(Step.NIGHT_NOW)
         if (before.joystick != after.joystick) add(Step.JOYSTICK)
@@ -69,6 +67,10 @@ object LiveTuning {
         if (webChanged(before, after)) add(Step.WEB)
         if (dashExtrasChanged(before, after)) add(Step.DASH_EXTRAS)
     }
+
+    private fun sessionChanged(before: REauSettings, after: REauSettings) =
+        before.density != after.density || before.marginW != after.marginW || before.marginH != after.marginH ||
+            before.audioSinks != after.audioSinks || before.railRight != after.railRight || before.uiInset != after.uiInset
 
     private fun webChanged(before: REauSettings, after: REauSettings) =
         before.webView != after.webView || before.webTouch != after.webTouch || before.webAudio != after.webAudio
