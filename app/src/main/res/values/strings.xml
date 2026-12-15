@@ -98,6 +98,8 @@
     <string name="applies_next_time">With the projection on, the settings tagged LIVE apply right away (language, theme, using the location, answering calls, phone status, album art, real route on the dash, the diagnostic log, the detailed log and deleting the oldest automatically), the weather switch on the Weather screen and, on the Android Auto screen, so do fit, crop, position and the FPS and bitrate text. Density and margins do too, but they restart Android Auto (the picture freezes for a few seconds). On the network server screen, the switches and the sound choice also apply right away (changing between Phone and the others restarts Android Auto for a moment). Every other setting applies the next time you turn on.</string>
     <string name="label_margin_w">Width margin</string>
     <string name="label_margin_h">Height margin</string>
+    <string name="label_ui_inset">Distance from the edge</string>
+    <string name="ui_inset_info">With the new Android Auto (18.3 or later) the map fills the whole picture while its app bar and buttons keep this many pixels away from every edge, so the dash\'s round glass does not cut them. 0 leaves Android Auto as it is. Older versions ignore it. Restarts Android Auto: the picture freezes for a few seconds.</string>
     <string name="section_fit">Fit to the dome</string>
     <string name="fit_fill_dome">Fill the dome</string>
     <string name="fit_crop">Center crop</string>

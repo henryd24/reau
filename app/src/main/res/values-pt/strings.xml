@@ -97,6 +97,8 @@
     <string name="applies_next_time">Com a projeção ligada, valem na hora os ajustes marcados com NA HORA (idioma, tema, usar a localização, atender ligação, estado do celular, capa do álbum, rota real no painel, registro de diagnóstico, registro detalhado e apagar sozinho os mais velhos), a chave do clima na tela do Clima e, na Tela do Android Auto, o encaixe, o recorte, a posição e o texto de FPS e bitrate. Densidade e margens também, mas reabrem o Android Auto (a imagem fica parada uns segundos). Na tela do servidor de rede, as chaves e a escolha do som também (mudar entre Celular e os outros reinicia o Android Auto por um instante). Todos os outros valem a partir da próxima vez que ligar.</string>
     <string name="label_margin_w">Margem na largura</string>
     <string name="label_margin_h">Margem na altura</string>
+    <string name="label_ui_inset">Distância da borda</string>
+    <string name="ui_inset_info">Com o novo Android Auto (18.3 ou posterior) o mapa preenche toda a imagem enquanto a barra de apps e os botões ficam a esta quantidade de pixels de cada borda, para que o vidro redondo do painel não os corte. 0 deixa o Android Auto como está. Versões anteriores ignoram. Reinicia o Android Auto: a imagem congela por alguns segundos.</string>
     <string name="section_fit">Encaixe na cúpula</string>
     <string name="fit_fill_dome">Preencher a cúpula</string>
     <string name="fit_crop">Recorte do centro</string>

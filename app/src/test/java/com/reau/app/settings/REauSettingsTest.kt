@@ -96,6 +96,8 @@ class REauSettingsTest {
         ).sanitized()
         assertEquals(640, wild.density)
         assertEquals(0, wild.marginW)
+        assertEquals(REauSettings.MAX_UI_INSET, REauSettings(uiInset = 9_999).sanitized().uiInset)
+        assertEquals(0, REauSettings(uiInset = -3).sanitized().uiInset)
         assertEquals("at least 16 px of picture left", 480 - 16, wild.marginH)
         assertEquals(20, wild.cropPercent)
         assertEquals("at most 10 fps (FixedProfilesTest)", 10, wild.fpsCeiling)

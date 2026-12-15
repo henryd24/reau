@@ -63,6 +63,7 @@ data class REauSettings(
     val marginW: Int = 0,
     val marginH: Int = 0,
     val railRight: Boolean = false,
+    val uiInset: Int = 0,
     val fit: Fit = Fit.CROP,
     val cropPercent: Int = DEFAULT_CROP,
     /**
@@ -232,7 +233,7 @@ data class REauSettings(
 
     val aaConfig: AaConfig get() = AaConfig(
         density, AaMargins(marginW, marginH), navigation = maneuverData, touch = phoneTouch, audio = audioSinks,
-        media = dashMusic, phone = dashCaller, railRight = railRight,
+        media = dashMusic, phone = dashCaller, railRight = railRight, uiInset = uiInset,
         protocolMinor = if (aaNewProtocol) com.reau.app.aa.Messages.MINOR_NEWER else com.reau.app.aa.Messages.MINOR_DEFAULT,
     )
 
@@ -314,6 +315,7 @@ data class REauSettings(
             density = density.coerceIn(DENSITY),
             marginW = marginW.coerceIn(0, AaVideo.WIDTH - MIN_PICTURE),
             marginH = marginH.coerceIn(0, AaVideo.HEIGHT - MIN_PICTURE),
+            uiInset = uiInset.coerceIn(0, MAX_UI_INSET),
             maneuverData = true,
             clearAaFocus = true,
             aaNewProtocol = true,
@@ -396,6 +398,9 @@ data class REauSettings(
 
         /** The least picture margins may leave on an axis. */
         private const val MIN_PICTURE = 16
+
+        /** The most Android Auto's controls are kept away from the frame's edge ([uiInset]). */
+        const val MAX_UI_INSET = 200
     }
 }
 
@@ -523,7 +528,7 @@ class SettingsStore(private val prefs: SharedPreferences) {
             },
             aaServerAuto = prefs.getBoolean(KEY_AA_SERVER_AUTO, defaults.aaServerAuto),
             clearAaFocus = prefs.getBoolean(KEY_CLEAR_AA_FOCUS, defaults.clearAaFocus),
-            railRight = prefs.getBoolean(KEY_RAIL_RIGHT, defaults.railRight),
+            railRight = prefs.getBoolean(KEY_RAIL_RIGHT, defaults.railRight), uiInset = prefs.getInt(KEY_UI_INSET, defaults.uiInset),
             dashMask = prefs.getBoolean(KEY_DASH_MASK, defaults.dashMask),
             statsOverlay = prefs.getBoolean(KEY_STATS_OVERLAY, defaults.statsOverlay),
             clockOverlay = prefs.getBoolean(KEY_CLOCK_OVERLAY, defaults.clockOverlay),
@@ -604,6 +609,7 @@ class SettingsStore(private val prefs: SharedPreferences) {
             remove(KEY_RING_ALWAYS_OFF)
             putBoolean(KEY_CLEAR_AA_FOCUS, s.clearAaFocus)
             putBoolean(KEY_RAIL_RIGHT, s.railRight)
+            putInt(KEY_UI_INSET, s.uiInset)
             putBoolean(KEY_DASH_MASK, s.dashMask)
             putBoolean(KEY_STATS_OVERLAY, s.statsOverlay)
             putBoolean(KEY_CLOCK_OVERLAY, s.clockOverlay)
@@ -704,6 +710,7 @@ class SettingsStore(private val prefs: SharedPreferences) {
         private const val KEY_RING_ALWAYS_OFF = "ring_always_off"
         private const val KEY_CLEAR_AA_FOCUS = "clear_aa_focus"
         private const val KEY_RAIL_RIGHT = "rail_right"
+        private const val KEY_UI_INSET = "ui_inset"
 
         fun open(context: Context): SettingsStore = SettingsStore(context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE))
     }

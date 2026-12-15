@@ -189,6 +189,12 @@ private fun Margins(s: REauSettings, change: (REauSettings) -> Unit) {
             stringResource(R.string.label_margin_h), stringResource(R.string.margin_sub), s.marginH, 0..AaVideo.HEIGHT,
             { change(s.copy(marginH = it)) }, "margin_h", format = { "$it px" }, info = marginsInfo,
         )
+        HorizontalDivider(thickness = 1.dp, color = hairline(0.14f, 0.6f))
+        FineStepper(
+            stringResource(R.string.label_ui_inset), stringResource(R.string.margin_sub), s.uiInset, 0..REauSettings.MAX_UI_INSET,
+            { change(s.copy(uiInset = it)) }, "ui_inset", format = { "$it px" },
+            info = Info(stringResource(R.string.label_ui_inset), stringResource(R.string.ui_inset_info)),
+        )
     }
 }
 

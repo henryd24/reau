@@ -17,6 +17,13 @@ import com.reau.app.aa.proto.Input
 import com.reau.app.aa.proto.Media
 import com.reau.app.aa.proto.Sensors
 
+/** Content and stable-content insets of [px] on every side: where Android Auto keeps its controls away from the frame's edge. */
+internal fun uiInsetsRequest(px: Int): Media.UpdateUiConfigRequest {
+    val inset = Media.Insets.newBuilder().setLeft(px).setTop(px).setRight(px).setBottom(px).build()
+    return Media.UpdateUiConfigRequest.newBuilder()
+        .setUiConfig(Media.UiConfig.newBuilder().setContentInsets(inset).setStableContentInsets(inset)).build()
+}
+
 interface AapControl {
     fun execute(message: AapMessage): Int
 }
@@ -24,6 +31,7 @@ interface AapControl {
 internal class AapControlMedia(
     private val aapTransport: AapTransport,
     private val microphone: AaMicrophone? = null,
+    private val uiInset: Int = 0,
 ) : AapControl {
 
     /** The session Android Auto started on the microphone channel: echoed back in the answer to a request. */
@@ -120,8 +128,14 @@ internal class AapControlMedia(
             // the phone starts streaming H.264 into our (always-ready) encoder surface.
             AaLog.i("Video channel set up → sending VideoFocus GAIN")
             aapTransport.send(VideoFocusEvent(gain = true, unsolicited = true))
+            if (uiInset > 0) sendUiInsets()
         }
         return 0
+    }
+
+    // Android Auto 18.3 floats its app bar and map buttons inside the content insets, so a round dash does not cut them.
+    private fun sendUiInsets() {
+        aapTransport.send(AapMessage(Channel.ID_VID, Media.MsgType.MEDIA_MESSAGE_UPDATE_UI_CONFIG_REQUEST_VALUE, uiInsetsRequest(uiInset)))
     }
 
     private fun mediaSinkStopRequest(channel: Int): Int {
@@ -315,7 +329,7 @@ internal class AapControlGateway(
     ) : this(
         aapTransport,
         AapControlService(aapTransport, config),
-        AapControlMedia(aapTransport, microphone),
+        AapControlMedia(aapTransport, microphone, config.uiInset),
         AapControlTouch(aapTransport),
         AapControlSensor(aapTransport),
         onNavigation?.let { AapControlNavigation(it) },
